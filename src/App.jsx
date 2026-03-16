@@ -1,19 +1,7 @@
-import React, { useState, useMemo, useEffect, useCallback, useLayoutEffect, useRef } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useLayoutEffect } from 'react';
 import { 
-  Plus, 
-  Minus, 
-  MessageCircle, 
-  Trash2,
-  Tag,
-  ChevronUp,
-  ChevronDown,
-  User,
-  Building2,
-  Phone,
-  ShoppingCart,
-  X,
-  Maximize2,
-  Minimize2
+  Plus, Minus, MessageCircle, Trash2, Tag, ChevronUp, ChevronDown, User, 
+  Building2, Phone, ShoppingCart, X, Maximize2, Minimize2, Printer 
 } from 'lucide-react';
 
 // --- 完整資料庫 (58樣產品) ---
@@ -206,7 +194,7 @@ const DATA = {
 
 const WHATSAPP_NUMBER = "94980098";
 
-// --- 分離控制的輸入組件 (解決打字跳動問題) ---
+// --- 分離控制的輸入組件 ---
 const CustomerInput = ({ placeholder, icon: Icon, value, onUpdate }) => {
   const [localVal, setLocalVal] = useState(value || '');
   useEffect(() => { setLocalVal(value || ''); }, [value]);
@@ -230,7 +218,7 @@ const App = () => {
   const [activeSubTab, setActiveSubTab] = useState('');
   const [cart, setCart] = useState({});
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isCartHidden, setIsCartHidden] = useState(false); // 徹底隱藏掣
+  const [isCartHidden, setIsCartHidden] = useState(false);
   const [zoomScale, setZoomScale] = useState(1); 
   const [customerInfo, setCustomerInfo] = useState({ company: '', contact: '', phone: '' });
 
@@ -238,13 +226,12 @@ const App = () => {
     setActiveSubTab(DATA[activeTab].subCategories[0]);
   }, [activeTab]);
 
-  const MASK_TIERS = {
-    normal: [{ qty: 1000, price: 5 }, { qty: 500, price: 5.5 }, { qty: 100, price: 6 }, { qty: 20, price: 8 }],
-    serum: [{ qty: 1000, price: 8 }, { qty: 500, price: 9.5 }, { qty: 100, price: 12 }, { qty: 20, price: 14 }]
-  };
-
+  // 獲取面膜階梯價
   const getMaskPriceInfo = useCallback((q, type) => {
-    const tiers = MASK_TIERS[type];
+    const tiers = {
+      normal: [{ qty: 1000, price: 5 }, { qty: 500, price: 5.5 }, { qty: 100, price: 6 }, { qty: 20, price: 8 }],
+      serum: [{ qty: 1000, price: 8 }, { qty: 500, price: 9.5 }, { qty: 100, price: 12 }, { qty: 20, price: 14 }]
+    }[type];
     const currentTier = tiers.find(t => q >= t.qty);
     const nextTier = [...tiers].reverse().find(t => q < t.qty);
     return {
@@ -317,31 +304,12 @@ const App = () => {
   const updateQty = useCallback((id, val) => {
     const n = val === "" ? 0 : parseInt(val);
     setCart(prev => ({ ...prev, [id]: Math.max(0, n) }));
-    if (n > 0) setIsCartHidden(false); // 加貨時自動解除隱藏
+    if (n > 0) setIsCartHidden(false);
   }, []);
 
-  const IsolatedInput = React.memo(({ id, initialQty, onUpdate, isMini }) => {
-    const [inputValue, setInputValue] = useState(initialQty === 0 ? "" : initialQty.toString());
-    useLayoutEffect(() => { setInputValue(initialQty === 0 ? "" : initialQty.toString()); }, [initialQty]);
-    return (
-      <input 
-        type="number" pattern="\d*" inputMode="numeric"
-        value={inputValue} placeholder="0"
-        onChange={(e) => setInputValue(e.target.value)} 
-        onBlur={() => onUpdate(id, inputValue)}
-        onKeyDown={(e) => { if (e.key === 'Enter') { onUpdate(id, inputValue); e.target.blur(); } }}
-        className={`mobile-input ${isMini ? 'w-10 lg:w-12 text-[14px] lg:text-[18px]' : 'w-12 lg:w-16 text-[16px] lg:text-[22px]'} text-center bg-transparent font-black focus:outline-none text-slate-900`} 
-      />
-    );
-  });
-
-  const QuantitySelector = ({ id, qty, isMini = false }) => (
-    <div className={`flex items-center rounded-xl border ${isMini ? 'bg-white/10 border-white/20 p-1' : 'bg-gray-100 border-gray-200 p-1.5 lg:p-2'}`}>
-      <button onClick={() => updateQty(id, (qty || 0) - 1)} className={`${isMini ? 'w-8 h-8 lg:w-10 lg:h-10 text-white/70' : 'w-10 h-10 lg:w-14 lg:h-14 text-gray-500'} flex items-center justify-center active:bg-black/10 rounded-lg transition-colors`}><Minus size={isMini ? 16 : 22}/></button>
-      <IsolatedInput id={id} initialQty={qty || 0} onUpdate={updateQty} isMini={isMini} />
-      <button onClick={() => updateQty(id, (qty || 0) + 1)} className={`${isMini ? 'w-8 h-8 lg:w-10 lg:h-10 text-white/70' : 'w-10 h-10 lg:w-14 lg:h-14 text-gray-500'} flex items-center justify-center active:bg-black/10 rounded-lg transition-colors`}><Plus size={isMini ? 16 : 22}/></button>
-    </div>
-  );
+  const handlePrint = () => {
+    window.print();
+  };
 
   const handleFinalOrder = () => {
     let msg = `INFINITY CHEMICAL 訂單確認：\n------------------------------------------\n公司：${customerInfo.company || '未提供'}\n聯絡人：${customerInfo.contact || '未提供'}\n電話：${customerInfo.phone || '未提供'}\n------------------------------------------\n`;
@@ -353,6 +321,7 @@ const App = () => {
 
   const hasItems = Object.values(cart).some(v => v > 0);
 
+  // --- 購物清單內件 ---
   const CartContent = ({ isSidebar = false }) => (
     <div className={`space-y-6 lg:space-y-8 ${isSidebar ? 'p-0' : 'px-6 lg:px-10 pb-12'}`}>
       <div className="space-y-4 bg-white/5 p-5 lg:p-8 rounded-[1.5rem] lg:rounded-[2.5rem] border border-white/10 shadow-inner">
@@ -363,7 +332,6 @@ const App = () => {
           <CustomerInput placeholder="電話號碼" icon={Phone} value={customerInfo.phone} onUpdate={(v) => setCustomerInfo({...customerInfo, phone: v})} />
         </div>
       </div>
-      {/* 優惠進度、已選產品部分保持不變 */}
       <div className="space-y-4 lg:space-y-6">
         <div className="text-[12px] lg:text-[16px] font-black text-slate-400 uppercase tracking-[0.2em] flex items-center gap-2"><Maximize2 size={18} className="text-blue-400" /> 優惠進度</div>
         {promos.progress.map(p => (
@@ -386,8 +354,12 @@ const App = () => {
                 <span className="text-[11px] lg:text-[15px] text-slate-400 font-mono font-bold">單價 ${i.unitPrice.toFixed(2)} | 小計 ${i.subtotal.toFixed(2)}</span>
               </div>
               <div className="flex items-center gap-3 lg:gap-4">
-                 <QuantitySelector id={i.id || i.name} qty={i.qty} isMini={true} />
-                 <button onClick={() => updateQty(i.id || i.name, 0)} className="text-slate-600 hover:text-rose-400 transition-colors"><Trash2 size={24} /></button>
+                 <div className="flex items-center bg-white/10 border border-white/20 rounded-lg p-1">
+                    <button onClick={() => updateQty(i.id || i.name, (cart[i.id || i.name] || 0) - 1)} className="p-1 text-white/50"><Minus size={14}/></button>
+                    <span className="px-3 font-bold text-white text-sm">{cart[i.id || i.name]}</span>
+                    <button onClick={() => updateQty(i.id || i.name, (cart[i.id || i.name] || 0) + 1)} className="p-1 text-white/50"><Plus size={14}/></button>
+                 </div>
+                 <button onClick={() => updateQty(i.id || i.name, 0)} className="text-slate-600 hover:text-rose-400"><Trash2 size={22} /></button>
               </div>
             </div>
           ))}
@@ -399,7 +371,73 @@ const App = () => {
   return (
     <div className="min-h-screen bg-[#F8F9FA] text-slate-900 antialiased font-sans transition-all duration-300">
       
-      <div className="fixed top-6 right-10 z-[100] hidden lg:block">
+      {/* 打印視圖 (Printer Only) */}
+      <div id="print-area" className="hidden print:block p-10 bg-white min-h-screen text-black font-sans">
+        <div className="border-b-4 border-black pb-6 mb-8 flex justify-between items-end">
+          <div>
+            <h1 className="text-4xl font-black italic tracking-tighter">INFINITY CHEMICAL</h1>
+            <p className="text-sm font-bold uppercase tracking-widest mt-1">Trading & Beauty Order System</p>
+          </div>
+          <div className="text-right">
+            <p className="text-xl font-black">INVOICE</p>
+            <p className="text-xs">Date: {new Date().toLocaleDateString()}</p>
+            <p className="text-xs uppercase">No: INV-{Math.floor(Date.now()/1000)}</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-10 mb-10">
+          <div>
+            <h4 className="text-xs font-black uppercase text-gray-400 mb-2">Customer Info</h4>
+            <p className="text-lg font-black">{customerInfo.company || 'Walking Customer'}</p>
+            <p className="text-sm font-bold">{customerInfo.contact}</p>
+            <p className="text-sm">{customerInfo.phone}</p>
+          </div>
+          <div className="text-right">
+            <h4 className="text-xs font-black uppercase text-gray-400 mb-2">Payment Status</h4>
+            <p className="text-lg font-black text-rose-600">PENDING</p>
+          </div>
+        </div>
+
+        <table className="w-full mb-10 border-collapse">
+          <thead>
+            <tr className="border-b-2 border-black text-left text-xs font-black uppercase">
+              <th className="py-3 px-2">ID</th>
+              <th className="py-3 px-2">Product Name</th>
+              <th className="py-3 px-2 text-right">Price</th>
+              <th className="py-3 px-2 text-center">Qty</th>
+              <th className="py-3 px-2 text-right">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cartSummary.itemsList.map(i => (
+              <tr key={i.id} className="border-b border-gray-200 text-sm">
+                <td className="py-3 px-2 font-mono text-xs">{i.id || 'N/A'}</td>
+                <td className="py-3 px-2 font-black">{i.name}</td>
+                <td className="py-3 px-2 text-right">${i.unitPrice.toFixed(2)}</td>
+                <td className="py-3 px-2 text-center font-bold">{i.qty}</td>
+                <td className="py-3 px-2 text-right font-black">${i.subtotal.toFixed(2)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <div className="flex flex-col items-end space-y-2">
+          {promos.totalSaving > 0 && (
+            <p className="text-sm font-bold text-gray-500 italic">Total Discount: -HK$ {promos.totalSaving.toFixed(2)}</p>
+          )}
+          <div className="border-t-2 border-black pt-4 flex items-baseline gap-4">
+            <span className="text-sm font-black uppercase">Total Payable</span>
+            <span className="text-4xl font-black font-mono">HK$ {promos.grandTotal.toFixed(2)}</span>
+          </div>
+        </div>
+
+        <div className="mt-20 pt-10 border-t border-dashed border-gray-300 text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Thank you for your business</p>
+        </div>
+      </div>
+
+      {/* 比例尺調整 (只喺電腦版顯示) */}
+      <div className="fixed top-6 right-10 z-[100] hidden lg:block no-print">
         <div className="bg-white/90 backdrop-blur shadow-2xl border border-slate-200 rounded-full px-6 py-3 flex items-center gap-4 hover:scale-105 transition-all">
            <Minimize2 size={16} className="text-slate-400" />
            <input type="range" min="0.8" max="1.5" step="0.05" value={zoomScale} onChange={(e) => setZoomScale(parseFloat(e.target.value))} className="w-40 accent-rose-500 cursor-pointer" />
@@ -408,123 +446,115 @@ const App = () => {
         </div>
       </div>
 
-      <header className="sticky top-0 bg-white/95 backdrop-blur-lg z-50 border-b border-slate-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 lg:px-10 py-4 lg:py-8">
-          <div className="flex justify-between items-center mb-4 lg:mb-8">
-            <h1 className="font-serif tracking-widest text-2xl lg:text-5xl font-black italic text-slate-900">INFINITY</h1>
-            <span className="text-[8px] lg:text-[14px] tracking-[0.3em] text-slate-400 font-bold uppercase border border-slate-200 px-3 py-1 lg:px-6 lg:py-3 rounded-full">Chemical Trading</span>
+      {/* 網頁主體內容 (no-print) */}
+      <div className="no-print">
+        <header className="sticky top-0 bg-white/95 backdrop-blur-lg z-50 border-b border-slate-200 shadow-sm">
+          <div className="max-w-7xl mx-auto px-4 lg:px-10 py-4 lg:py-8">
+            <div className="flex justify-between items-center mb-4 lg:mb-8">
+              <h1 className="font-serif tracking-widest text-2xl lg:text-5xl font-black italic text-slate-900">INFINITY</h1>
+              <span className="text-[8px] lg:text-[14px] tracking-[0.3em] text-slate-400 font-bold uppercase border border-slate-200 px-3 py-1 lg:px-6 lg:py-3 rounded-full">Chemical Trading</span>
+            </div>
+            <nav className="flex gap-6 lg:gap-14 overflow-x-auto no-scrollbar scroll-smooth">
+              {Object.entries(DATA).map(([k, v]) => (
+                <button key={k} onClick={() => setActiveTab(k)} className={`pb-2 lg:pb-5 text-[12px] lg:text-[22px] tracking-[0.2em] relative whitespace-nowrap transition-all uppercase ${activeTab === k ? 'text-black font-extrabold' : 'text-slate-400 font-bold hover:text-slate-600'}`}>
+                  {v.label}
+                  {activeTab === k && <div className="absolute bottom-0 left-0 w-full h-1 lg:h-2 bg-rose-500 rounded-t-full shadow-[0_-4px_10px_rgba(244,63,94,0.3)]" />}
+                </button>
+              ))}
+            </nav>
           </div>
-          <nav className="flex gap-6 lg:gap-14 overflow-x-auto no-scrollbar scroll-smooth">
-            {Object.entries(DATA).map(([k, v]) => (
-              <button key={k} onClick={() => setActiveTab(k)} className={`pb-2 lg:pb-5 text-[12px] lg:text-[22px] tracking-[0.2em] relative whitespace-nowrap transition-all uppercase ${activeTab === k ? 'text-black font-extrabold' : 'text-slate-400 font-bold hover:text-slate-600'}`}>
-                {v.label}
-                {activeTab === k && <div className="absolute bottom-0 left-0 w-full h-1 lg:h-2 bg-rose-500 rounded-t-full shadow-[0_-4px_10px_rgba(244,63,94,0.3)]" />}
-              </button>
+        </header>
+
+        <div className="bg-white/50 backdrop-blur-sm border-b border-slate-200 sticky top-[95px] lg:top-[160px] z-40">
+          <div className="max-w-7xl mx-auto px-4 lg:px-10 py-3 lg:py-6 flex flex-wrap gap-3 lg:gap-5 overflow-x-auto lg:overflow-visible no-scrollbar">
+            {DATA[activeTab].subCategories.map(c => (
+              <button key={c} onClick={() => setActiveSubTab(c)} className={`px-4 py-2 lg:px-8 lg:py-4 rounded-full text-[11px] lg:text-[18px] font-black whitespace-nowrap border shadow-sm transition-all duration-300 ${activeSubTab === c ? 'bg-slate-900 text-white border-slate-900 scale-105 shadow-xl' : 'bg-white text-slate-500 border-slate-200 hover:border-slate-400'}`}>{c}</button>
             ))}
-          </nav>
+          </div>
         </div>
-      </header>
 
-      <div className="bg-white/50 backdrop-blur-sm border-b border-slate-200 sticky top-[95px] lg:top-[160px] z-40">
-        <div className="max-w-7xl mx-auto px-4 lg:px-10 py-3 lg:py-6 flex flex-wrap gap-3 lg:gap-5 overflow-x-auto lg:overflow-visible no-scrollbar">
-          {DATA[activeTab].subCategories.map(c => (
-            <button key={c} onClick={() => setActiveSubTab(c)} className={`px-4 py-2 lg:px-8 lg:py-4 rounded-full text-[11px] lg:text-[18px] font-black whitespace-nowrap border shadow-sm transition-all duration-300 ${activeSubTab === c ? 'bg-slate-900 text-white border-slate-900 scale-105 shadow-xl' : 'bg-white text-slate-500 border-slate-200 hover:border-slate-400'}`}>{c}</button>
-          ))}
-        </div>
-      </div>
-
-      {/* 列表底部加強 Padding Bottom 避免遮擋 (pb-80) */}
-      <main className="max-w-7xl mx-auto px-4 lg:px-10 py-6 lg:py-16 pb-80 flex flex-col lg:flex-row gap-10 lg:gap-16" style={{ transform: `scale(${zoomScale})`, transformOrigin: 'top left', width: `${100/zoomScale}%` }}>
-        <div className="flex-1 space-y-4 lg:space-y-8">
-          {(DATA[activeTab].items[activeSubTab] || []).map((item) => (
-            <div key={item.id || item.name} className="bg-white p-5 lg:p-10 rounded-2xl lg:rounded-[3rem] border border-slate-100 shadow-md flex justify-between items-center hover:shadow-2xl transition-all duration-500">
-              <div className="flex-1 pr-4 lg:pr-10">
-                {item.id && <span className="text-[10px] lg:text-[14px] font-mono text-slate-400 block mb-1 lg:mb-3 tracking-widest font-bold uppercase">{item.id}</span>}
-                <h4 className="text-[15px] lg:text-[28px] font-black leading-tight text-slate-900 mb-2 lg:mb-4">{item.name}</h4>
-                <div className="flex items-center gap-3 lg:gap-6">
-                  <span className="text-[11px] lg:text-[16px] font-black text-slate-400">$</span>
-                  {activeTab === 'salon' ? (
-                    <div className="flex items-center gap-4 lg:gap-8">
-                      <span className="text-rose-500 font-mono text-sm lg:text-2xl line-through decoration-rose-600 decoration-2 italic opacity-40">{item.price.toFixed(2)}</span>
-                      <span className="text-slate-900 font-mono text-lg lg:text-3xl font-black tracking-tighter bg-yellow-100 px-2 lg:px-4 rounded-xl shadow-inner">{(item.price/2).toFixed(2)}</span>
-                    </div>
-                  ) : (
-                    <span className="text-slate-900 font-mono text-lg lg:text-3xl font-black tracking-tighter">{item.price.toFixed(2)}</span>
-                  )}
+        <main className="max-w-7xl mx-auto px-4 lg:px-10 py-6 lg:py-16 pb-80 flex flex-col lg:flex-row gap-10 lg:gap-16" style={{ transform: `scale(${zoomScale})`, transformOrigin: 'top left', width: `${100/zoomScale}%` }}>
+          <div className="flex-1 space-y-4 lg:space-y-8">
+            {(DATA[activeTab].items[activeSubTab] || []).map((item) => (
+              <div key={item.id || item.name} className="bg-white p-5 lg:p-10 rounded-2xl lg:rounded-[3rem] border border-slate-100 shadow-md flex justify-between items-center hover:shadow-2xl transition-all duration-500">
+                <div className="flex-1 pr-4 lg:pr-10">
+                  {item.id && <span className="text-[10px] lg:text-[14px] font-mono text-slate-400 block mb-1 lg:mb-3 tracking-widest font-bold uppercase">{item.id}</span>}
+                  <h4 className="text-[15px] lg:text-[28px] font-black leading-tight text-slate-900 mb-2 lg:mb-4">{item.name}</h4>
+                  <div className="flex items-center gap-3 lg:gap-6">
+                    <span className="text-[11px] lg:text-[16px] font-black text-slate-400">$</span>
+                    {activeTab === 'salon' ? (
+                      <div className="flex items-center gap-4 lg:gap-8">
+                        <span className="text-rose-500 font-mono text-sm lg:text-2xl line-through decoration-rose-600 decoration-2 italic opacity-40">{item.price.toFixed(2)}</span>
+                        <span className="text-slate-900 font-mono text-lg lg:text-3xl font-black tracking-tighter bg-yellow-100 px-2 lg:px-4 rounded-xl shadow-inner">{(item.price/2).toFixed(2)}</span>
+                      </div>
+                    ) : (
+                      <span className="text-slate-900 font-mono text-lg lg:text-3xl font-black tracking-tighter">{item.price.toFixed(2)}</span>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center rounded-xl border bg-gray-50 border-gray-200 p-1.5 lg:p-2">
+                  <button onClick={() => updateQty(item.id || item.name, (cart[item.id || item.name] || 0) - 1)} className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center active:bg-black/10 rounded-lg text-gray-500"><Minus size={22}/></button>
+                  <input type="number" pattern="\d*" inputMode="numeric" value={cart[item.id || item.name] || ""} placeholder="0" onChange={(e) => updateQty(item.id || item.name, e.target.value)} className="w-12 lg:w-16 text-center bg-transparent font-black text-lg lg:text-2xl outline-none" />
+                  <button onClick={() => updateQty(item.id || item.name, (cart[item.id || item.name] || 0) + 1)} className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center active:bg-black/10 rounded-lg text-gray-500"><Plus size={22}/></button>
                 </div>
               </div>
-              <QuantitySelector id={item.id || item.name} qty={cart[item.id || item.name] || 0} />
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        <div className="hidden lg:block w-[550px] shrink-0">
-          <div className="sticky top-60 bg-slate-900 text-white rounded-[4rem] p-12 lg:p-16 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)] border border-white/10 overflow-hidden flex flex-col max-h-[calc(100vh-280px)]">
-            <div className="flex items-center gap-6 mb-12 border-b border-white/10 pb-10">
-                <div className="bg-rose-500 p-5 rounded-2xl shadow-2xl shadow-rose-500/40"><ShoppingCart size={36} className="text-white" /></div>
-                <h3 className="text-4xl font-black tracking-tight">落單清單</h3>
+          <div className="hidden lg:block w-[550px] shrink-0">
+            <div className="sticky top-60 bg-slate-900 text-white rounded-[4rem] p-12 lg:p-16 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)] border border-white/10 overflow-hidden flex flex-col max-h-[calc(100vh-280px)]">
+              <div className="flex items-center gap-6 mb-12 border-b border-white/10 pb-10">
+                  <div className="bg-rose-500 p-5 rounded-2xl shadow-2xl shadow-rose-500/40"><ShoppingCart size={36} className="text-white" /></div>
+                  <h3 className="text-4xl font-black tracking-tight">落單清單</h3>
+              </div>
+              <div className="flex-1 overflow-y-auto custom-scrollbar pr-4"><CartContent isSidebar={true} /></div>
+              <div className="pt-12 border-t border-white/10 mt-12 space-y-10">
+                  <div className="flex justify-between items-end">
+                      <span className="text-[16px] text-slate-500 font-black uppercase tracking-[0.4em]">應付總額</span>
+                      <span className="text-6xl font-mono font-black text-white leading-none tracking-tighter"><span className="text-2xl font-sans mr-3 text-slate-500">HK$</span>{promos.grandTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <button onClick={handlePrint} className="w-full bg-slate-800 hover:bg-slate-700 text-white shadow-2xl py-8 rounded-[2rem] font-black text-2xl flex items-center justify-center gap-4 transition-all"><Printer size={30} /> 打印單據</button>
+                    <button onClick={handleFinalOrder} className="w-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl py-8 rounded-[2.5rem] font-black text-2xl flex items-center justify-center gap-4 transition-all"><MessageCircle size={36} /> WhatsApp</button>
+                  </div>
+              </div>
             </div>
-            <div className="flex-1 overflow-y-auto custom-scrollbar pr-4"><CartContent isSidebar={true} /></div>
-            <div className="pt-12 border-t border-white/10 mt-12 space-y-10">
-                <div className="flex justify-between items-end">
-                    <span className="text-[16px] text-slate-500 font-black uppercase tracking-[0.4em]">應付總額</span>
-                    <span className="text-6xl font-mono font-black text-white leading-none tracking-tighter"><span className="text-2xl font-sans mr-3 text-slate-500">HK$</span>{promos.grandTotal.toLocaleString(undefined, { minimumFractionDigits: 2 })}</span>
+          </div>
+        </main>
+
+        <div className={`lg:hidden fixed inset-0 z-[9999] bg-slate-950 transition-transform duration-500 ${isExpanded ? 'translate-y-0' : 'translate-y-full'}`} style={{ pointerEvents: isExpanded ? 'auto' : 'none' }}>
+          <div className="h-full flex flex-col">
+            <div className="px-6 py-6 border-b border-white/10 flex justify-between items-center bg-slate-900 shadow-xl">
+              <h3 className="text-white text-xl font-black flex items-center gap-2"><ShoppingCart className="text-rose-500" /> 落單詳情</h3>
+              <button onClick={() => setIsExpanded(false)} className="bg-white/10 p-3 rounded-full text-white active:bg-rose-500 shadow-lg"><X size={28} /></button>
+            </div>
+            <div className="flex-1 overflow-y-auto bg-slate-950 py-6"><CartContent isSidebar={false} /></div>
+            <div className="p-6 bg-slate-900 border-t border-white/10 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+              <div className="flex justify-between items-center mb-4">
+                <div className="flex flex-col">
+                  <span className="text-[10px] text-slate-500 font-black uppercase tracking-widest">應付總額</span>
+                  <span className="text-3xl font-mono font-black text-white">HK$ {promos.grandTotal.toFixed(2)}</span>
                 </div>
-                <button onClick={handleFinalOrder} className="w-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl active:scale-95 py-10 rounded-[2.5rem] font-black text-3xl flex items-center justify-center gap-6 transition-all duration-300"><MessageCircle size={36} /> WhatsApp 落單</button>
+                <div className="flex gap-2">
+                  <button onClick={handlePrint} className="bg-slate-800 text-white p-4 rounded-2xl active:bg-slate-700"><Printer size={24} /></button>
+                  <button onClick={handleFinalOrder} className="bg-emerald-500 text-white px-8 py-4 rounded-2xl font-black text-lg shadow-xl active:scale-95">送出</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </main>
 
-      {/* 手機版：彈出層 (最高層級 Z-9999) */}
-      <div 
-        className={`lg:hidden fixed inset-0 z-[9999] bg-slate-950 transition-transform duration-500 ${isExpanded ? 'translate-y-0' : 'translate-y-full'}`}
-        style={{ pointerEvents: isExpanded ? 'auto' : 'none' }}
-      >
-        <div className="h-full flex flex-col">
-          <div className="px-6 py-6 border-b border-white/10 flex justify-between items-center bg-slate-900 shadow-xl">
-            <h3 className="text-white text-xl font-black flex items-center gap-2"><ShoppingCart className="text-rose-500" /> 落單詳情</h3>
-            <button onClick={() => setIsExpanded(false)} className="bg-white/10 p-3 rounded-full text-white active:bg-rose-500 shadow-lg"><X size={28} /></button>
-          </div>
-          <div className="flex-1 overflow-y-auto bg-slate-950 py-6"><CartContent isSidebar={false} /></div>
-          <div className="p-6 bg-slate-900 border-t border-white/10 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
-            <div className="flex justify-between items-center mb-4">
-              <div className="flex flex-col">
-                <span className="text-[10px] text-slate-500 font-black uppercase tracking-widest">應付總額</span>
-                <span className="text-3xl font-mono font-black text-white">HK$ {promos.grandTotal.toFixed(2)}</span>
+        <div className={`lg:hidden fixed bottom-6 inset-x-4 z-[900] transition-all duration-500 ${hasItems && !isExpanded && !isCartHidden ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-20 opacity-0 scale-90 pointer-events-none'}`}>
+          <div className="relative group">
+            <button onClick={() => setIsExpanded(true)} className="w-full bg-slate-900 text-white rounded-full py-5 px-6 shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10 flex items-center justify-between active:scale-95 active:bg-slate-800">
+              <div className="flex items-center gap-3">
+                <div className="bg-rose-500 p-2 rounded-full relative"><ShoppingCart size={22} /><span className="absolute -top-1 -right-1 bg-white text-rose-500 text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full border-2 border-rose-500">{cartSummary.itemsList.length}</span></div>
+                <span className="text-[14px] font-black tracking-widest uppercase text-slate-200">查看清單 / 落單</span>
               </div>
-              <button onClick={handleFinalOrder} className="bg-emerald-500 text-white px-10 py-5 rounded-2xl font-black text-lg shadow-xl active:scale-95">WhatsApp 送出</button>
-            </div>
+              <div className="flex items-center gap-3"><span className="text-xl font-mono font-black text-white">HK$ {promos.grandTotal.toFixed(2)}</span><ChevronUp size={28} className="text-rose-500 animate-bounce" /></div>
+            </button>
+            <button onClick={(e) => { e.stopPropagation(); setIsCartHidden(true); }} className="absolute -top-3 -left-2 bg-slate-800 text-white/50 p-1.5 rounded-full border border-white/10 shadow-lg active:bg-rose-500 active:text-white"><X size={14} /></button>
           </div>
-        </div>
-      </div>
-
-      {/* 底部迷你 Bar：加入「完全隱藏」X 掣 */}
-      <div className={`lg:hidden fixed bottom-6 inset-x-4 z-[900] transition-all duration-500 ${hasItems && !isExpanded && !isCartHidden ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-20 opacity-0 scale-90 pointer-events-none'}`}>
-        <div className="relative group">
-          <button 
-            onClick={() => setIsExpanded(true)} 
-            className="w-full bg-slate-900 text-white rounded-full py-5 px-6 shadow-[0_20px_60px_rgba(0,0,0,0.8)] border border-white/10 flex items-center justify-between active:scale-95 active:bg-slate-800"
-          >
-            <div className="flex items-center gap-3">
-              <div className="bg-rose-500 p-2 rounded-full relative">
-                <ShoppingCart size={22} />
-                <span className="absolute -top-1 -right-1 bg-white text-rose-500 text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full border-2 border-rose-500">{cartSummary.itemsList.length}</span>
-              </div>
-              <span className="text-[14px] font-black tracking-widest uppercase text-slate-200">查看清單 / 落單</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-xl font-mono font-black text-white">HK$ {promos.grandTotal.toFixed(2)}</span>
-              <ChevronUp size={28} className="text-rose-500 animate-bounce" />
-            </div>
-          </button>
-          {/* 黑色 Bar 左側嘅細細 X 掣，用嚟完全熄咗佢 */}
-          <button 
-            onClick={(e) => { e.stopPropagation(); setIsCartHidden(true); }}
-            className="absolute -top-3 -left-2 bg-slate-800 text-white/50 p-1.5 rounded-full border border-white/10 shadow-lg active:bg-rose-500 active:text-white"
-          >
-            <X size={14} />
-          </button>
         </div>
       </div>
 
@@ -536,8 +566,20 @@ const App = () => {
         * { -webkit-tap-highlight-color: transparent; }
         .custom-scrollbar::-webkit-scrollbar { width: 8px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
-        input[type=range]::-webkit-slider-runnable-track { height: 10px; background: #f1f5f9; border-radius: 10px; }
-        input[type=range]::-webkit-slider-thumb { height: 28px; width: 28px; background: #f43f5e; margin-top: -9px; -webkit-appearance: none; border-radius: 50%; shadow: 0 5px 15px rgba(244,63,94,0.4); }
+        
+        /* 打印專用樣式 */
+        @media print {
+          .no-print, header, nav, footer, button, .no-scrollbar, .custom-scrollbar, input[type=range], .fixed {
+            display: none !important;
+          }
+          #print-area {
+            display: block !important;
+            width: 100%;
+          }
+          body {
+            background-color: white !important;
+          }
+        }
       `}</style>
     </div>
   );
