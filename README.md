@@ -1,0 +1,3 @@
+# INFINITY P3 locked preview
+Independent preproduction branch. The displayed catalogue consists of 17 synthetic samples; real master data and prices have deliberately not been committed to this public repository. No actual order submission, staff access, serial allocation, credentials, or personal/customer data. The existing HTML/React design and calculator are reused from the accepted review candidate; not a complete production build.
+Build: npm ci && npm run build. GET /api/p3-readiness reports constant lock state. Server signer is not routed or configured. Never promote this branch to production. Actual cloud handoff requires separate authenticated backend deployment and verification.

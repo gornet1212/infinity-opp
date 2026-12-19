@@ -1,0 +1,482 @@
+{
+  "nodes": [
+    {
+      "id": "masks",
+      "parent": null,
+      "name": [
+        "面膜紙",
+        "Sheet Masks"
+      ],
+      "order": 0,
+      "visible": true,
+      "image": "glass.webp"
+    },
+    {
+      "id": "retail",
+      "parent": null,
+      "name": [
+        "客貨裝",
+        "Retail Products"
+      ],
+      "order": 1,
+      "visible": true,
+      "image": "botanical.webp"
+    },
+    {
+      "id": "salon",
+      "parent": null,
+      "name": [
+        "美容院裝",
+        "Professional Salon Products"
+      ],
+      "order": 2,
+      "visible": true,
+      "image": "lab.webp"
+    },
+    {
+      "id": "collection-1",
+      "parent": "masks",
+      "name": [
+        "面膜紙",
+        "Sheet Masks"
+      ],
+      "order": 0,
+      "visible": true,
+      "image": "hero.webp"
+    },
+    {
+      "id": "collection-2",
+      "parent": "masks",
+      "name": [
+        "精華面膜紙",
+        "Serum Masks"
+      ],
+      "order": 1,
+      "visible": true,
+      "image": "botanical.webp"
+    },
+    {
+      "id": "collection-3",
+      "parent": "retail",
+      "name": [
+        "葡聚糖系列",
+        "Glucan Care"
+      ],
+      "order": 2,
+      "visible": true,
+      "image": "glass.webp"
+    },
+    {
+      "id": "collection-4",
+      "parent": "retail",
+      "name": [
+        "海洋注氧系列",
+        "Marine Care"
+      ],
+      "order": 3,
+      "visible": true,
+      "image": "lab.webp"
+    },
+    {
+      "id": "collection-5",
+      "parent": "salon",
+      "name": [
+        "潔面",
+        "Cleansers"
+      ],
+      "order": 4,
+      "visible": true,
+      "image": "hero.webp"
+    },
+    {
+      "id": "collection-6",
+      "parent": "salon",
+      "name": [
+        "爽膚水",
+        "Toners"
+      ],
+      "order": 5,
+      "visible": true,
+      "image": "botanical.webp"
+    },
+    {
+      "id": "collection-7",
+      "parent": "salon",
+      "name": [
+        "磨砂去死皮",
+        "Exfoliants"
+      ],
+      "order": 6,
+      "visible": true,
+      "image": "glass.webp"
+    },
+    {
+      "id": "collection-8",
+      "parent": "salon",
+      "name": [
+        "按摩",
+        "Massage"
+      ],
+      "order": 7,
+      "visible": true,
+      "image": "lab.webp"
+    },
+    {
+      "id": "collection-9",
+      "parent": "salon",
+      "name": [
+        "離子啫喱",
+        "Treatment Gels"
+      ],
+      "order": 8,
+      "visible": true,
+      "image": "hero.webp"
+    },
+    {
+      "id": "collection-10",
+      "parent": "salon",
+      "name": [
+        "底霜",
+        "Base Creams"
+      ],
+      "order": 9,
+      "visible": true,
+      "image": "botanical.webp"
+    },
+    {
+      "id": "collection-11",
+      "parent": "salon",
+      "name": [
+        "面膜",
+        "Treatment Masks"
+      ],
+      "order": 10,
+      "visible": true,
+      "image": "glass.webp"
+    },
+    {
+      "id": "collection-12",
+      "parent": "salon",
+      "name": [
+        "眼部及唇部",
+        "Eye & Lip"
+      ],
+      "order": 11,
+      "visible": true,
+      "image": "lab.webp"
+    },
+    {
+      "id": "collection-13",
+      "parent": "salon",
+      "name": [
+        "暗瘡黑頭",
+        "Blemish Care"
+      ],
+      "order": 12,
+      "visible": true,
+      "image": "hero.webp"
+    },
+    {
+      "id": "collection-14",
+      "parent": "salon",
+      "name": [
+        "精華",
+        "Serums"
+      ],
+      "order": 13,
+      "visible": true,
+      "image": "botanical.webp"
+    },
+    {
+      "id": "collection-15",
+      "parent": "salon",
+      "name": [
+        "面霜",
+        "Face Creams"
+      ],
+      "order": 14,
+      "visible": true,
+      "image": "glass.webp"
+    },
+    {
+      "id": "collection-16",
+      "parent": "salon",
+      "name": [
+        "身體護理",
+        "Body Care"
+      ],
+      "order": 15,
+      "visible": true,
+      "image": "lab.webp"
+    },
+    {
+      "id": "collection-17",
+      "parent": "salon",
+      "name": [
+        "減肥",
+        "Contouring"
+      ],
+      "order": 16,
+      "visible": true,
+      "image": "hero.webp"
+    }
+  ],
+  "items": [
+    {
+      "sku": "DEMO-01",
+      "name": [
+        "示範 保濕面膜紙",
+        "Demo Hydrating Sheet Mask"
+      ],
+      "unit": [
+        "片",
+        "sheet"
+      ],
+      "category": "collection-1",
+      "price": 2400,
+      "group": "mask",
+      "active": true
+    },
+    {
+      "sku": "DEMO-02",
+      "name": [
+        "示範 精華護理面膜紙",
+        "Demo Essence Sheet Mask"
+      ],
+      "unit": [
+        "片",
+        "sheet"
+      ],
+      "category": "collection-2",
+      "price": 2800,
+      "group": "serum",
+      "active": true
+    },
+    {
+      "sku": "DEMO-03",
+      "name": [
+        "示範 葡聚糖修護乳",
+        "Demo Glucan Care Lotion"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-3",
+      "price": 18000,
+      "group": "retail",
+      "active": true
+    },
+    {
+      "sku": "DEMO-04",
+      "name": [
+        "示範 海洋保濕乳",
+        "Demo Marine Moisture Lotion"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-4",
+      "price": 18000,
+      "group": "retail",
+      "active": true
+    },
+    {
+      "sku": "DEMO-05",
+      "name": [
+        "示範 柔和潔面乳",
+        "Demo Gentle Cleansing Milk"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-5",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-06",
+      "name": [
+        "示範 保濕爽膚水",
+        "Demo Hydrating Toner"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-6",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-07",
+      "name": [
+        "示範 柔滑磨砂霜",
+        "Demo Polishing Cream"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-7",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-08",
+      "name": [
+        "示範 按摩乳霜",
+        "Demo Massage Cream"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-8",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-09",
+      "name": [
+        "示範 護理啫喱",
+        "Demo Treatment Gel"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-9",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-10",
+      "name": [
+        "示範 保濕底霜",
+        "Demo Moisture Base"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-10",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-11",
+      "name": [
+        "示範 水凝面膜",
+        "Demo Hydrogel Mask"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-11",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-12",
+      "name": [
+        "示範 眼部護理霜",
+        "Demo Eye Cream"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-12",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-13",
+      "name": [
+        "示範 淨膚凝膠",
+        "Demo Clarifying Gel"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-13",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-14",
+      "name": [
+        "示範 保濕精華",
+        "Demo Hydration Serum"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-14",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-15",
+      "name": [
+        "示範 滋潤面霜",
+        "Demo Nourishing Cream"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-15",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-16",
+      "name": [
+        "示範 身體護理乳",
+        "Demo Body Lotion"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-16",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    },
+    {
+      "sku": "DEMO-17",
+      "name": [
+        "示範 身體按摩凝膠",
+        "Demo Body Massage Gel"
+      ],
+      "unit": [
+        "支",
+        "unit"
+      ],
+      "category": "collection-17",
+      "price": 20000,
+      "group": "salon",
+      "active": true
+    }
+  ],
+  "legacySkus": []
+}
