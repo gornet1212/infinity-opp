@@ -1,0 +1,2075 @@
+{
+  "nodes": [
+    {
+      "id": "masks",
+      "parent": null,
+      "name": [
+        "面膜紙",
+        "Sheet Masks"
+      ],
+      "order": 0,
+      "visible": true,
+      "image": "glass.webp"
+    },
+    {
+      "id": "retail",
+      "parent": null,
+      "name": [
+        "客貨裝",
+        "Retail Products"
+      ],
+      "order": 1,
+      "visible": true,
+      "image": "botanical.webp"
+    },
+    {
+      "id": "salon",
+      "parent": null,
+      "name": [
+        "美容院裝",
+        "Professional Salon Products"
+      ],
+      "order": 2,
+      "visible": true,
+      "image": "lab.webp"
+    },
+    {
+      "id": "collection-1",
+      "parent": "masks",
+      "name": [
+        "面膜紙",
+        "Sheet Masks"
+      ],
+      "order": 0,
+      "visible": true,
+      "image": "hero.webp"
+    },
+    {
+      "id": "collection-2",
+      "parent": "masks",
+      "name": [
+        "精華面膜紙",
+        "Serum Masks"
+      ],
+      "order": 1,
+      "visible": true,
+      "image": "botanical.webp"
+    },
+    {
+      "id": "collection-3",
+      "parent": "retail",
+      "name": [
+        "葡聚糖系列",
+        "Glucan Care"
+      ],
+      "order": 2,
+      "visible": true,
+      "image": "glass.webp"
+    },
+    {
+      "id": "collection-4",
+      "parent": "retail",
+      "name": [
+        "海洋注氧系列",
+        "Marine Care"
+      ],
+      "order": 3,
+      "visible": true,
+      "image": "lab.webp"
+    },
+    {
+      "id": "collection-5",
+      "parent": "salon",
+      "name": [
+        "潔面",
+        "Cleansers"
+      ],
+      "order": 4,
+      "visible": true,
+      "image": "hero.webp"
+    },
+    {
+      "id": "collection-6",
+      "parent": "salon",
+      "name": [
+        "爽膚水",
+        "Toners"
+      ],
+      "order": 5,
+      "visible": true,
+      "image": "botanical.webp"
+    },
+    {
+      "id": "collection-7",
+      "parent": "salon",
+      "name": [
+        "磨砂去死皮",
+        "Exfoliants"
+      ],
+      "order": 6,
+      "visible": true,
+      "image": "glass.webp"
+    },
+    {
+      "id": "collection-8",
+      "parent": "salon",
+      "name": [
+        "按摩",
+        "Massage"
+      ],
+      "order": 7,
+      "visible": true,
+      "image": "lab.webp"
+    },
+    {
+      "id": "collection-9",
+      "parent": "salon",
+      "name": [
+        "離子啫喱",
+        "Treatment Gels"
+      ],
+      "order": 8,
+      "visible": true,
+      "image": "hero.webp"
+    },
+    {
+      "id": "collection-10",
+      "parent": "salon",
+      "name": [
+        "底霜",
+        "Base Creams"
+      ],
+      "order": 9,
+      "visible": true,
+      "image": "botanical.webp"
+    },
+    {
+      "id": "collection-11",
+      "parent": "salon",
+      "name": [
+        "面膜",
+        "Treatment Masks"
+      ],
+      "order": 10,
+      "visible": true,
+      "image": "glass.webp"
+    },
+    {
+      "id": "collection-12",
+      "parent": "salon",
+      "name": [
+        "眼部及唇部",
+        "Eye & Lip"
+      ],
+      "order": 11,
+      "visible": true,
+      "image": "lab.webp"
+    },
+    {
+      "id": "collection-13",
+      "parent": "salon",
+      "name": [
+        "暗瘡黑頭",
+        "Blemish Care"
+      ],
+      "order": 12,
+      "visible": true,
+      "image": "hero.webp"
+    },
+    {
+      "id": "collection-14",
+      "parent": "salon",
+      "name": [
+        "精華",
+        "Serums"
+      ],
+      "order": 13,
+      "visible": true,
+      "image": "botanical.webp"
+    },
+    {
+      "id": "collection-15",
+      "parent": "salon",
+      "name": [
+        "面霜",
+        "Face Creams"
+      ],
+      "order": 14,
+      "visible": true,
+      "image": "glass.webp"
+    },
+    {
+      "id": "collection-16",
+      "parent": "salon",
+      "name": [
+        "身體護理",
+        "Body Care"
+      ],
+      "order": 15,
+      "visible": true,
+      "image": "lab.webp"
+    },
+    {
+      "id": "collection-17",
+      "parent": "salon",
+      "name": [
+        "減肥",
+        "Contouring"
+      ],
+      "order": 16,
+      "visible": true,
+      "image": "hero.webp"
+    }
+  ],
+  "items": [
+    {
+      "sku": "PM-001",
+      "name": [
+        "牛奶美顏面膜紙",
+        "Milky Whitening Paper Mask"
+      ],
+      "category": "collection-1",
+      "group": "mask",
+      "price": 2400,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "PM-002",
+      "name": [
+        "玫瑰保濕面膜紙",
+        "Rose Moisture Paper Mask"
+      ],
+      "category": "collection-1",
+      "group": "mask",
+      "price": 2400,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "PM-003",
+      "name": [
+        "甘菊藍防敏面膜紙",
+        "Chamomile Anti-Sensitive Paper Mask"
+      ],
+      "category": "collection-1",
+      "group": "mask",
+      "price": 2400,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "PM-004",
+      "name": [
+        "青瓜舒緩面膜紙",
+        "Cucumber Relaxing Paper Mask"
+      ],
+      "category": "collection-1",
+      "group": "mask",
+      "price": 2400,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "PM-005",
+      "name": [
+        "膠原蛋白面膜紙",
+        "Collagen Paper Mask"
+      ],
+      "category": "collection-1",
+      "group": "mask",
+      "price": 2400,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "PM-006",
+      "name": [
+        "檸檬草消炎面膜紙",
+        "Lemongrass Oily Acne Paper Mask"
+      ],
+      "category": "collection-1",
+      "group": "mask",
+      "price": 2400,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "PM-007",
+      "name": [
+        "純植物收毛孔面膜紙",
+        "Botanical Pore Refining Paper Mask"
+      ],
+      "category": "collection-1",
+      "group": "mask",
+      "price": 2400,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "PM-008",
+      "name": [
+        "熊果素激白面膜紙",
+        "Bearberry white Anti-Freckle Paper Mask"
+      ],
+      "category": "collection-1",
+      "group": "mask",
+      "price": 2400,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "PM-009",
+      "name": [
+        "MERCURY水凝面膜紙",
+        "MERCURY Moisturize Paper Mask"
+      ],
+      "category": "collection-1",
+      "group": "mask",
+      "price": 2400,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "EM-01",
+      "name": [
+        "左旋維他命C/ 牛奶 美白面膜紙",
+        "左旋維他命C/ 牛奶 美白面膜紙"
+      ],
+      "category": "collection-2",
+      "group": "serum",
+      "price": 2800,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "EM-02",
+      "name": [
+        "魚骨膠原 / 咖啡因 抗皺面膜紙",
+        "魚骨膠原 / 咖啡因 抗皺面膜紙"
+      ],
+      "category": "collection-2",
+      "group": "serum",
+      "price": 2800,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "EM-03",
+      "name": [
+        "透明質酸 / 維他命B5 面膜紙",
+        "透明質酸 / 維他命B5 面膜紙"
+      ],
+      "category": "collection-2",
+      "group": "serum",
+      "price": 2800,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "EM-04",
+      "name": [
+        "輔酵素Q10 / 維他命E 抗氧面膜紙",
+        "輔酵素Q10 / 維他命E 抗氧面膜紙"
+      ],
+      "category": "collection-2",
+      "group": "serum",
+      "price": 2800,
+      "unit": [
+        "張",
+        "sheet"
+      ]
+    },
+    {
+      "sku": "CMG-001",
+      "name": [
+        "葡聚糖修護潔膚凝膠",
+        "Gulcan Repairing Cleanser"
+      ],
+      "category": "collection-3",
+      "group": "retail",
+      "price": 17200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "CMG-002",
+      "name": [
+        "葡聚糖修護潔面乳",
+        "Gulcan Repairing Cleansing Milk"
+      ],
+      "category": "collection-3",
+      "group": "retail",
+      "price": 16200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "CMG-003",
+      "name": [
+        "葡聚糖健膚水",
+        "Gulcan Revitalizing Toner"
+      ],
+      "category": "collection-3",
+      "group": "retail",
+      "price": 17200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "CMG-004",
+      "name": [
+        "葡聚糖修護面膜",
+        "Gulcan Repairing Mask"
+      ],
+      "category": "collection-3",
+      "group": "retail",
+      "price": 17200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "CMG-005",
+      "name": [
+        "葡聚糖防護日霜",
+        "Gulcan Protective Day Cream"
+      ],
+      "category": "collection-3",
+      "group": "retail",
+      "price": 16200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "CMG-006",
+      "name": [
+        "葡聚糖修護晚霜",
+        "Gulcan Repairing Night Cream"
+      ],
+      "category": "collection-3",
+      "group": "retail",
+      "price": 17200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "CMG-007",
+      "name": [
+        "葡聚糖再生肌膚精華素",
+        "Gulcan Revitalizing Essence"
+      ],
+      "category": "collection-3",
+      "group": "retail",
+      "price": 20800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "CMG-008",
+      "name": [
+        "葡聚糖修護眼霜",
+        "Gulcan Eye Revitalizer"
+      ],
+      "category": "collection-3",
+      "group": "retail",
+      "price": 20800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "O2-001",
+      "name": [
+        "海洋注氧卸妝油",
+        "Marine Oxygenating Cleansing Oil"
+      ],
+      "category": "collection-4",
+      "group": "retail",
+      "price": 20000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "O2-002",
+      "name": [
+        "海洋注氧卸妝液",
+        "Marine Oxygenating Cleansing Liquid"
+      ],
+      "category": "collection-4",
+      "group": "retail",
+      "price": 17200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "O2-003",
+      "name": [
+        "海洋注氧深層淨膚凝膠",
+        "Marine Oxygenating Cleansing Gel"
+      ],
+      "category": "collection-4",
+      "group": "retail",
+      "price": 16200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "O2-004",
+      "name": [
+        "海洋注氧磨砂凝膠",
+        "Marine Oxygenating Exfoliating Gel"
+      ],
+      "category": "collection-4",
+      "group": "retail",
+      "price": 15000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "O2-005",
+      "name": [
+        "海洋注氧保濕液",
+        "Marine Oxygenating Moisturizer"
+      ],
+      "category": "collection-4",
+      "group": "retail",
+      "price": 18400,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "O2-006",
+      "name": [
+        "海洋注氧面膜",
+        "Marine Oxygenating Gel Mask"
+      ],
+      "category": "collection-4",
+      "group": "retail",
+      "price": 20800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "O2-007",
+      "name": [
+        "海洋注氧喚膚霜",
+        "Marine Oxygenating Gel Cream"
+      ],
+      "category": "collection-4",
+      "group": "retail",
+      "price": 23000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "O2-008",
+      "name": [
+        "海洋注氧眼部精華液",
+        "Marine Oxygenating Eye Essence"
+      ],
+      "category": "collection-4",
+      "group": "retail",
+      "price": 17200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "O2-009",
+      "name": [
+        "海洋注氧精華液",
+        "Marine Oxygenating Essence"
+      ],
+      "category": "collection-4",
+      "group": "retail",
+      "price": 16200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "S-004",
+      "name": [
+        "MERCURY植物滋潤卸妝油",
+        "MERCURY Botanical Moisture Cleanser Oil"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 13000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "RC-001",
+      "name": [
+        "維他命C美白卸妝潔面奶",
+        "Vitamin C Whitening Remover Cleanser Milk"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "RC-002",
+      "name": [
+        "玫瑰保濕卸妝潔面奶",
+        "Rose Moisture Remover Cleanser Milk"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "RC-003",
+      "name": [
+        "甘菊藍防敏卸妝潔面奶",
+        "Chamomile Anti-Sensitive Remover Cleanser Milk"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "RC-004",
+      "name": [
+        "青瓜舒緩卸妝潔面奶",
+        "Cucumber Relaxing Remover Cleanser Milk"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "RC-005",
+      "name": [
+        "膠原蛋白卸妝潔面奶",
+        "Collagen Remover Cleanser Milk"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "RC-006",
+      "name": [
+        "檸檬草消炎卸妝潔面奶",
+        "Lemongrass Oily Acne Remover Cleanser Milk"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "RC-007",
+      "name": [
+        "純植物收毛孔卸妝潔面奶",
+        "Botanical Pore Refining Remover Cleanser Milk"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "RC-009",
+      "name": [
+        "MERCURY水凝卸妝潔面奶",
+        "MERCURY Moisturize Remover Cleanser Milk"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "CG-003",
+      "name": [
+        "MERCURY水凝潔面啫喱",
+        "MERCURY Moisturize Cleanser Gel"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 9800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "CG-004",
+      "name": [
+        "膠原蛋白潔面啫喱",
+        "Collagen Cleanser Gel"
+      ],
+      "category": "collection-5",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FR-001",
+      "name": [
+        "維他命C美白爽膚水",
+        "Vitamin C Whitening Freshener"
+      ],
+      "category": "collection-6",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FR-002",
+      "name": [
+        "玫瑰保濕爽膚水",
+        "Rose Moisture Freshener"
+      ],
+      "category": "collection-6",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FR-003",
+      "name": [
+        "甘菊藍防敏爽膚水",
+        "Chamomile Anti-Sensitive Freshener"
+      ],
+      "category": "collection-6",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FR-004",
+      "name": [
+        "青瓜舒緩爽膚水",
+        "Cucumber Relaxing Freshener"
+      ],
+      "category": "collection-6",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FR-005",
+      "name": [
+        "膠原蛋白爽膚水",
+        "Collagen Freshener"
+      ],
+      "category": "collection-6",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FR-006",
+      "name": [
+        "檸檬草消炎爽膚水",
+        "Lemongrass Oily Acne Freshener"
+      ],
+      "category": "collection-6",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FR-007",
+      "name": [
+        "純植物收毛孔爽膚水",
+        "Botanical Pore Refining Freshener"
+      ],
+      "category": "collection-6",
+      "group": "salon",
+      "price": 8700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FR-009",
+      "name": [
+        "MERCURY水凝爽膚水",
+        "MERCURY Moisturize Freshener"
+      ],
+      "category": "collection-6",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SP-001",
+      "name": [
+        "維他命C美白磨砂膏",
+        "Vitamin C Whitening Scrubbing Cream"
+      ],
+      "category": "collection-7",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SP-002",
+      "name": [
+        "玫瑰保濕磨砂膏",
+        "Rose Moisture Scrubbing Cream"
+      ],
+      "category": "collection-7",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SP-003",
+      "name": [
+        "膠原蛋白磨砂膏",
+        "Collagen Scrubbing Cream"
+      ],
+      "category": "collection-7",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SP-004",
+      "name": [
+        "檸檬草消炎磨砂膏",
+        "Lemongrass Oily Acne Scrubbing Cream"
+      ],
+      "category": "collection-7",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SP-005",
+      "name": [
+        "淨白亮肌去死皮液",
+        "MERCURY Peeling Lotion"
+      ],
+      "category": "collection-7",
+      "group": "salon",
+      "price": 10400,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SP-006",
+      "name": [
+        "植物身體美白磨砂",
+        "Botanical Body Scrubbing Cream"
+      ],
+      "category": "collection-7",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SPG-001",
+      "name": [
+        "膠原蛋白磨砂啫喱",
+        "Collagen Scrubbing Gel"
+      ],
+      "category": "collection-7",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SPG-002",
+      "name": [
+        "青瓜保濕磨砂啫喱",
+        "Cucumber Moisture Scrubbing Gel"
+      ],
+      "category": "collection-7",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MC-001",
+      "name": [
+        "維他命C美白按摩膏",
+        "Vitamin C Whitening Massage Cream"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MC-002",
+      "name": [
+        "玫瑰保濕按摩膏",
+        "Rose Moisture Massage Cream"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MC-003",
+      "name": [
+        "甘菊藍防敏按摩膏",
+        "Chamomile Anti-Sensitive Massage Cream"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MC-004",
+      "name": [
+        "青瓜舒緩按摩膏",
+        "Cucumber Relaxing Massage Cream"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MC-005",
+      "name": [
+        "膠原蛋白按摩膏",
+        "Collagen Massage Cream"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MC-006",
+      "name": [
+        "檸檬草消炎按摩膏",
+        "Lemongrass Oily Acne Massage Cream"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MC-007",
+      "name": [
+        "純植物收毛孔按摩膏",
+        "Botanical Pore Refining Massage Cream"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MC-009",
+      "name": [
+        "MERCURY水凝按摩膏",
+        "MERCURY Moisturize Massage Cream"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 10400,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MG-003",
+      "name": [
+        "膠原蛋白按摩啫喱",
+        "Collagen Massage Gel"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MG-004",
+      "name": [
+        "MERCURY水凝按摩啫喱",
+        "MERCURY Moisturize Massage Gel"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 10400,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FMO-001",
+      "name": [
+        "香薰通淋巴面部按摩油",
+        "Lymphdrainge Essential Face Massage Oil"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 11700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FMO-002",
+      "name": [
+        "香薰舒緩面部按摩油",
+        "Relaxing Essential Face Massage Oil"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 11700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FMO-003",
+      "name": [
+        "香薰抗氧化面部按摩油",
+        "Anti-Oxidant Essential Face Massage Oil"
+      ],
+      "category": "collection-8",
+      "group": "salon",
+      "price": 11700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "IG-001",
+      "name": [
+        "維他命B5美白離子啫喱",
+        "Vitamin B5 Whitening Ion Gel"
+      ],
+      "category": "collection-9",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "IG-002",
+      "name": [
+        "玫瑰保濕離子啫喱",
+        "Rose Moisture Ion Gel"
+      ],
+      "category": "collection-9",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "IG-003",
+      "name": [
+        "甘菊藍防敏離子啫喱",
+        "Chamomile Anti-Sensitive Ion Gel"
+      ],
+      "category": "collection-9",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "IG-004",
+      "name": [
+        "青瓜舒緩離子啫喱",
+        "Cucumber Relaxing Ion Gel"
+      ],
+      "category": "collection-9",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "IG-005",
+      "name": [
+        "膠原蛋白離子啫喱",
+        "Collagen Ion Gel"
+      ],
+      "category": "collection-9",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "IG-006",
+      "name": [
+        "檸檬草消炎離子啫喱",
+        "Lemongrass Oily Acne Ion Gel"
+      ],
+      "category": "collection-9",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "IG-007",
+      "name": [
+        "純植物收毛孔離子啫喱",
+        "Botanical Pore Refining Ion Gel"
+      ],
+      "category": "collection-9",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "IG-009",
+      "name": [
+        "MERCURY水凝離子啫喱",
+        "MERCURY Moisturize Ion Gel"
+      ],
+      "category": "collection-9",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BC-001",
+      "name": [
+        "熊果素/維他命C底霜",
+        "Bearberry/Vitamin C Base Cream"
+      ],
+      "category": "collection-10",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BC-002",
+      "name": [
+        "膠原蛋白底霜",
+        "Collagen Base Cream"
+      ],
+      "category": "collection-10",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BC-003",
+      "name": [
+        "細緻毛孔控油底霜",
+        "Minimizing Oil-Control Base Cream"
+      ],
+      "category": "collection-10",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BC-004",
+      "name": [
+        "玫瑰保濕底霜",
+        "Rose Moisture Base Cream"
+      ],
+      "category": "collection-10",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FCM-001",
+      "name": [
+        "熊果素激白面膜",
+        "Bearberry white Anti-Freckle Cream Mask"
+      ],
+      "category": "collection-11",
+      "group": "salon",
+      "price": 12700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FCM-002",
+      "name": [
+        "淨白保濕面膜",
+        "White Clear Moisture Facial Cream Mask"
+      ],
+      "category": "collection-11",
+      "group": "salon",
+      "price": 12700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FCM-003",
+      "name": [
+        "甘菊藍防敏面膜",
+        "Chamomile Anti-Sensitive Facial Cream Mask"
+      ],
+      "category": "collection-11",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FCM-004",
+      "name": [
+        "活細胞舒緩面膜",
+        "Anti-Stress Relaxing Facial Cream Mask"
+      ],
+      "category": "collection-11",
+      "group": "salon",
+      "price": 12700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FCM-005",
+      "name": [
+        "骨膠原能量面膜",
+        "Collagen Facial Cream Mask"
+      ],
+      "category": "collection-11",
+      "group": "salon",
+      "price": 12700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FCM-006",
+      "name": [
+        "冰極暗瘡消炎面膜",
+        "Cooling Oily Acne Facial Cream Mask"
+      ],
+      "category": "collection-11",
+      "group": "salon",
+      "price": 12700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FCM-007",
+      "name": [
+        "純植物收毛孔面膜",
+        "Botanical Pore Refining Facial Cream Mask"
+      ],
+      "category": "collection-11",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "FCM-009",
+      "name": [
+        "MERCURY水凝面膜",
+        "MERCURY Moisturize Facial Cream Mask"
+      ],
+      "category": "collection-11",
+      "group": "salon",
+      "price": 12700,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "EM-001",
+      "name": [
+        "膠原蛋白修護眼膜",
+        "Collagen Whitening Eye Mask"
+      ],
+      "category": "collection-12",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "ECG-001",
+      "name": [
+        "胡蘿蔔緊緻眼啫喱",
+        "B-Carotene Firming Eye Gel"
+      ],
+      "category": "collection-12",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "ECG-002",
+      "name": [
+        "純中草藥馬尾草眼霜",
+        "Chinese Botanical Gulfweed Eye Cream"
+      ],
+      "category": "collection-12",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "LM-001",
+      "name": [
+        "維他命E修護唇膜",
+        "Vitamin E Moisture Lip Mask"
+      ],
+      "category": "collection-12",
+      "group": "salon",
+      "price": 9000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "LM-002",
+      "name": [
+        "DPHP高保濕去紋唇膜",
+        "DPHP Moisturizing Lip Mask"
+      ],
+      "category": "collection-12",
+      "group": "salon",
+      "price": 9000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "LM-003",
+      "name": [
+        "紅沒藥醇護理唇膜",
+        "Alpha bisabolol Care Lip Mask"
+      ],
+      "category": "collection-12",
+      "group": "salon",
+      "price": 9000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SDC-001",
+      "name": [
+        "暗瘡消炎水(有粉)",
+        "Oily Acne Treatment Tonic w/ powder"
+      ],
+      "category": "collection-13",
+      "group": "salon",
+      "price": 8800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SDC-002",
+      "name": [
+        "暗瘡消炎水(無粉)",
+        "Oily Acne Treatment Tonic"
+      ],
+      "category": "collection-13",
+      "group": "salon",
+      "price": 7400,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SDC-003",
+      "name": [
+        "暗瘡膏",
+        "Quick Fix Recovery Acne Cream"
+      ],
+      "category": "collection-13",
+      "group": "salon",
+      "price": 10400,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "SDC-004",
+      "name": [
+        "去黑頭油脂液",
+        "Greatly Cleansing Lotion"
+      ],
+      "category": "collection-13",
+      "group": "salon",
+      "price": 12800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "EE-001",
+      "name": [
+        "MERCURY活細胞精華液",
+        "MERCURY Anti-Aging Essence"
+      ],
+      "category": "collection-14",
+      "group": "salon",
+      "price": 15000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "EE-002",
+      "name": [
+        "玫瑰保濕精華液",
+        "Rose Moisture Essence"
+      ],
+      "category": "collection-14",
+      "group": "salon",
+      "price": 15000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "EE-003",
+      "name": [
+        "維他命C美白精華液",
+        "Vitamin C Whitening Essence"
+      ],
+      "category": "collection-14",
+      "group": "salon",
+      "price": 15000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "DC-001",
+      "name": [
+        "維他命C美白面霜",
+        "Vitamin C Whitening Cream"
+      ],
+      "category": "collection-15",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "DC-002",
+      "name": [
+        "骨膠原蛋白面霜",
+        "Collagen Cream"
+      ],
+      "category": "collection-15",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "DC-003",
+      "name": [
+        "甘菊藍防敏面霜",
+        "Chamomile Anti-Sensitive Cream"
+      ],
+      "category": "collection-15",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "DC-004",
+      "name": [
+        "防曬淨白面霜",
+        "SPF25 Sun Block whitening Cream"
+      ],
+      "category": "collection-15",
+      "group": "salon",
+      "price": 17300,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "DC-005",
+      "name": [
+        "純植物收毛孔面霜",
+        "Botanical Pore Refining Cream"
+      ],
+      "category": "collection-15",
+      "group": "salon",
+      "price": 12100,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "DC-006",
+      "name": [
+        "MERCURY水凝面霜",
+        "MERCURY Moisturize Cream"
+      ],
+      "category": "collection-15",
+      "group": "salon",
+      "price": 13800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "EMO-001",
+      "name": [
+        "青檸橙花香薰按摩油",
+        "Lemon Neroli Essential Massage Oil"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 13000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "EMO-002",
+      "name": [
+        "香薰舒緩身體按摩油",
+        "Relaxing Essential Massage Oil"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 13000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "EMO-003",
+      "name": [
+        "香薰排毒減肥護理油",
+        "Purifying Essential Massage Oil"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 13000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "EMO-004",
+      "name": [
+        "香薰消水腫護理油",
+        "Anti-dropsy Essential Massage Oil"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 13000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "EMO-006",
+      "name": [
+        "推背淋巴香薰按摩油",
+        "Push Back Lymph Essential Massage Oil"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 13000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MO-001",
+      "name": [
+        "維他命E按摩油",
+        "Vitamin E Massage Oil"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 9800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MO-002",
+      "name": [
+        "玫瑰草按摩油",
+        "Roselain Massage Oil"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 9800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MO-003",
+      "name": [
+        "白蘭花按摩油",
+        "Orchid Massage Oil"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 9800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "MO-004",
+      "name": [
+        "舒筋活絡按摩油",
+        "Relaxation Massage Oil"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 9800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-011",
+      "name": [
+        "香薰胸部提升啫喱",
+        "Bust Up Gel"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 15000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-012",
+      "name": [
+        "香薰胸部收緊啫喱",
+        "Bust Firming Gel"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 15000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-013",
+      "name": [
+        "活性豐胸多元精華乳霜",
+        "Active Breast Lotion"
+      ],
+      "category": "collection-16",
+      "group": "salon",
+      "price": 28800,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-001",
+      "name": [
+        "辣椒熱能減肥膏(普通型)",
+        "Chili Slimming Cream(Regular)"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 10400,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-002",
+      "name": [
+        "辣椒熱能減肥膏(特強型)",
+        "Chili Slimming Cream(Ex)"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-003",
+      "name": [
+        "薄荷咖啡因子減肥膏",
+        "Mint Caffeine Slimming Cream"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 9200,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-004",
+      "name": [
+        "去蜂窩橙皮紋膏",
+        "Anti-Cellulite Slimming Cream"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 15000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-007",
+      "name": [
+        "辣椒熱能減肥啫喱(普通型)",
+        "Chili Slimming Gel(Regular)"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 10400,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-008",
+      "name": [
+        "辣椒熱能減肥啫喱(特強型)",
+        "Chili Slimming Gel(Ex)"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-009",
+      "name": [
+        "冰極凍身收緊啫喱",
+        "Cooling Down Firming Gel"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 10400,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-010",
+      "name": [
+        "薄荷咖啡因子減肥啫喱",
+        "Mint Caffeine Slimming Gel"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 11500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "BT-014",
+      "name": [
+        "胡椒薑排毒去水腫啫喱",
+        "胡椒薑排毒去水腫啫喱"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 18000,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "AS-005",
+      "name": [
+        "MERCURY排毒香薰鹽",
+        "MERCURY Essential Salt"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 7500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    },
+    {
+      "sku": "AS-006",
+      "name": [
+        "MERCURY減肥香薰鹽",
+        "MERCURY Slimming Essential Salt"
+      ],
+      "category": "collection-17",
+      "group": "salon",
+      "price": 7500,
+      "unit": [
+        "件",
+        "item"
+      ]
+    }
+  ],
+  "legacySkus": {}
+}
