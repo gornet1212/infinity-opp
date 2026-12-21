@@ -10,6 +10,7 @@ import {Gate,History,Checkout,keyFor} from './Intake.jsx';
 
 import Summary from './Summary.jsx';
 import visuals from './visuals.json';
+import contact from './contact.json';
 import './style.css';
 const media=name=>'./media/'+name;
 const money=n=>'HK$'+(n/100).toLocaleString('en-HK',{maximumFractionDigits:2});
@@ -94,7 +95,12 @@ function App(){
  {page==='history'&&<History/>}
  {page==='checkout'&&<Checkout lines={lines} pending={pending} l={l} onRestore={confirmReceipt} done={id=>{setCart({});confirmReceipt(id)}}/>}
   {page==='cart'&&<section className="section"><h1>{t('購物車','Shopping bag')}</h1>{!lines.length?<p>{t('購物車暫時未有貨品。','Your bag is empty.')} {link('shop',labels.shop[l])}</p>:<div className="basket"><div>{lines.map(p=><article className="line" key={p.sku}><div><small>{p.sku}</small><h3>{p.name[l]}</h3></div><CartQuantity item={p} onQuantity={draft} t={t}/><button onClick={()=>update(p,-p.qty)}>{t('移除','Remove')}</button></article>)}</div><aside>{summary}{resetAll} {link('shop',t('繼續選購','Continue shopping'),'outline')} {!pending&&link('checkout',t('核對訂單','Review order'),'btn')}</aside></div>}</section>}
-  {page==='contact'&&<section className="section narrow"><img width="86" src={media('logo.png')} alt="INFINITY"/><h1>{labels.contact[l]}</h1><p>{t('產品及 OEM／ODM 查詢','Product and OEM/ODM enquiries')}</p><a className="btn" href="tel:+85294980098">{t('電話','Telephone')} +852 9498 0098</a> <a className="outline" href="https://wa.me/85294980098" target="_blank" rel="noopener noreferrer">WhatsApp</a></section>}
+  {page==='contact'&&<section className="section narrow"><img width="86" src={media('logo.png')} alt="INFINITY"/><h1>{labels.contact[l]}</h1><p>{t('產品及 OEM／ODM 查詢','Product and OEM/ODM enquiries')}</p>
+    <dl className="contactDetails">
+      {contact.email&&<div><dt>{t('電郵','Email')}</dt><dd><a href={'mailto:'+contact.email}>{contact.email}</a></dd></div>}
+      <div><dt>{t('公司電話','Office telephone')}</dt><dd><a href={'tel:'+contact.officeDial}>{contact.officeDisplay}</a></dd></div>
+      <div><dt>{t('傳真','Fax')}</dt><dd>{contact.fax}</dd></div>
+    </dl><a className="btn" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {t('聯絡我們','Chat with us')}</a></section>}
  {!shopping&&!['cart','checkout','contact','history'].includes(page)&&<div className={'otherBag '+(expanded?'expanded':'')}><button aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{t('購物車','Bag')} ({lines.length} {t('款','items')}) · {pending?t('待核價','Pending'):t('應付 ','Due ')+money(sum.total)} {expanded?'▾':'▴'}</button>{expanded&&<div>{summary}{resetAll} {link('cart',t('查看購物車','View bag'))}</div>}</div>}
  </main><footer><b>衍廷貿易有限公司<br/>INFINITY CHEMICAL TRADING LIMITED</b>{link('contact',labels.contact[l])}</footer></>
 }
