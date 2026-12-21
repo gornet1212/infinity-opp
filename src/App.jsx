@@ -452,7 +452,7 @@ const App = () => {
           <div className="max-w-7xl mx-auto px-4 lg:px-10 py-4 lg:py-8">
             <div className="flex justify-between items-center mb-4 lg:mb-8">
               <h1 className="font-serif tracking-widest text-2xl lg:text-5xl font-black italic text-slate-900">INFINITY</h1>
-              <span className="text-[8px] lg:text-[14px] tracking-[0.3em] text-slate-400 font-bold uppercase border border-slate-200 px-3 py-1 lg:px-6 lg:py-3 rounded-full">Chemical Trading</span>
+              <a href="/company.html" className="text-[10px] lg:text-[14px] text-slate-700 font-bold border border-slate-200 px-3 py-1 lg:px-6 lg:py-3 rounded-full">公司簡介 · About us</a>
             </div>
             <nav className="flex gap-6 lg:gap-14 overflow-x-auto no-scrollbar scroll-smooth">
               {Object.entries(DATA).map(([k, v]) => (
