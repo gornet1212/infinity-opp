@@ -33,7 +33,14 @@ export function ownerList({env=process.env,store=()=>productionStore(env),verify
    if(req.method!=='GET')return reply(res,405,{error:'METHOD_NOT_ALLOWED'});
    const h=req.headers.authorization;
    if(typeof h!=='string'||!h.startsWith('Bearer '))return reply(res,401,{error:'AUTH_REQUIRED'});
-   try{await verify(h.slice(7),{aud:env.INFINITY_PROD_GOOGLE_AUDIENCE,sub:env.INFINITY_PROD_GOOGLE_SUBJECT});}catch{return reply(res,401,{error:'AUTH_REQUIRED'})}
+   const auth={aud:env.INFINITY_PROD_GOOGLE_AUDIENCE,sub:env.INFINITY_PROD_GOOGLE_SUBJECT};
+   try{await verify(h.slice(7),auth)}catch(error){
+    const aud=env.INFINITY_PRIVATE_PILOT_READ_AUDIENCE;
+    if(error?.message!=='IDENTITY_CLAIMS'||!aud||aud===auth.aud)
+      return reply(res,401,{error:'AUTH_REQUIRED'});
+    try{await verify(h.slice(7),{aud,sub:auth.sub})}
+    catch{return reply(res,401,{error:'AUTH_REQUIRED'})}
+   }
    const p=new URL(req.url,'https://www.infinityskincareapp.com').searchParams;
    if([...p.keys()].some(k=>!['cursor','limit'].includes(k))||p.getAll('cursor').length>1||p.getAll('limit').length>1)return reply(res,400,{error:'INVALID_CURSOR'});
    const cursor=p.get('cursor')??'0',limit=p.get('limit')??'10';
