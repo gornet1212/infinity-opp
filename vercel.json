@@ -1,1 +1,32 @@
-{"functions":{"api/order-requests.js":{"includeFiles":"src/public-catalog.json"},"api/owner-inbox.js":{"includeFiles":"src/public-catalog.json"}}}
+{
+  "functions": {
+    "api/order-requests.js": {
+      "includeFiles": "src/public-catalog.json"
+    },
+    "api/owner-inbox.js": {
+      "includeFiles": "src/public-catalog.json"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/office.html",
+      "destination": "https://script.google.com/a/macros/infinityskincareapp.com/s/AKfycbzBFCG8P7uOBBTXWJ9oLgvpurnuv0jkprb-i4Cnr6D3-mHERsnRjmQCvRJY5Ha7fGiI/exec",
+      "statusCode": 303
+    }
+  ],
+  "headers": [
+    {
+      "source": "/office.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
