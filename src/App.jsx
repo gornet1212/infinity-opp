@@ -103,6 +103,6 @@ function App(){
       <div><dt>{t('傳真','Fax')}</dt><dd>{contact.fax}</dd></div>
     </dl><a className="btn" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {t('聯絡我們','Chat with us')}</a></section>}
  {!shopping&&!['cart','checkout','contact','history'].includes(page)&&<div className={'otherBag '+(expanded?'expanded':'')}><button aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{t('購物車','Bag')} ({lines.length} {t('款','items')}) · {pending?t('待核價','Pending'):t('應付 ','Due ')+money(sum.total)} {expanded?'▾':'▴'}</button>{expanded&&<div>{summary}{resetAll} {link('cart',t('查看購物車','View bag'))}</div>}</div>}
- </main><footer><b>衍廷貿易有限公司<br/>INFINITY CHEMICAL TRADING LIMITED</b>{link('contact',labels.contact[l])}<a href="/office.html">{t('員工登入','Staff login')}</a></footer></>
+ </main><footer><b>衍廷貿易有限公司<br/>INFINITY CHEMICAL TRADING LIMITED</b>{link('contact',labels.contact[l])}</footer></>
 }
 createRoot(document.getElementById('root')).render(<Gate><App/></Gate>);
