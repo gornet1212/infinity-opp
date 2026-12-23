@@ -1,3 +1,4 @@
+import {current} from './offers.mjs';
 import {prepare,InputError} from './domain.mjs';
 import {productionStore} from './production-inbox.mjs';
 import {checkGoogleIdentity} from './google-identity.mjs';
@@ -19,7 +20,7 @@ export function submit({env=process.env,store=()=>productionStore(env)}={}) {
     if(Buffer.byteLength(raw)>24576)return reply(res,413,{error:'BODY_TOO_LARGE'});
     let input;try{input=JSON.parse(raw)}catch{return reply(res,400,{error:'INVALID_REQUEST'})}
     if(input?.info?.company==='QA SIMULATION'||input?.info?.phone==='00000000')return reply(res,400,{error:'TEST_DATA_NOT_ALLOWED'});
-    const order=prepare(input),[state,ref]=await store().accept(order);
+    const db=store(),order=prepare(input,new Date(),await current(db)),[state,ref]=await db.accept(order);
     if((state==='ACCEPTED'||state==='REPLAY')&&receipt.test(ref))return reply(res,state==='ACCEPTED'?202:200,{receiptReference:ref,status:'PENDING_OWNER_REVIEW'});
     if(state==='CONFLICT')return reply(res,409,{error:'REQUEST_CONFLICT'});
     if(state==='RATE_LIMIT')return reply(res,429,{error:'TRY_AGAIN'});
@@ -48,3 +49,4 @@ export function ownerList({env=process.env,store=()=>productionStore(env),verify
    try{return reply(res,200,{mode:'PRODUCTION_INTAKE',...(await store().list(+cursor,+limit))})}catch{return reply(res,503,{error:'INBOX_UNAVAILABLE'})}
  };
 }
+

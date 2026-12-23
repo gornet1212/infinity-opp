@@ -13,7 +13,7 @@ const clean=(value,max,required=false)=>{
  if(typeof value!=='string'||value.length>max||/[\x00-\x1f\x7f]/.test(value))invalid();
  const x=value.trim(); if(required&&!x)invalid(); return x;
 };
-export function prepare(input,now=new Date()){
+export function prepare(input,now=new Date(),promo){
  if(!fields(input,['requestId','info','lines','expectedTotal'])||typeof input.requestId!=='string'||!uuid.test(input.requestId)||!fields(input.info,['company','contact','phone','address','note'])||!Array.isArray(input.lines)||input.lines.length<1||input.lines.length>catalog.size||!Number.isSafeInteger(input.expectedTotal)||input.expectedTotal<0)invalid();
  const info={company:clean(input.info.company,100),contact:clean(input.info.contact,100,true),phone:clean(input.info.phone,100,true),address:clean(input.info.address,300,true),note:clean(input.info.note,300)};
  if(!/^[+0-9() .-]{6,35}$/.test(info.phone)||info.phone.replace(/\D/g,'').length<6)invalid();
@@ -23,9 +23,10 @@ export function prepare(input,now=new Date()){
    const p=catalog.get(x.sku);if(!p||p.price===null)invalid();seen.add(x.sku);
    return {sku:p.sku,qty:x.qty,price:p.price,group:p.group};
  }).sort((a,b)=>a.sku<b.sku?-1:a.sku>b.sku?1:0);
- const quote=calculate(lines);
+ const quote=calculate(lines,promo);
  if(quote.total!==input.expectedTotal)throw new InputError('PRICE_CHANGED',409);
  const content={info,lines:lines.map(({sku,qty})=>({sku,qty})),expectedTotal:input.expectedTotal};
  const digest=createHash('sha256').update(JSON.stringify(content)).digest('hex');
  return {requestId:input.requestId.toLowerCase(),digest,record:{schema:1,receiptReference:'WEB-'+randomUUID().toUpperCase(),receivedAt:now.toISOString(),catalogHash,state:'PENDING_OWNER_REVIEW',info,lines,quote}};
 }
+
