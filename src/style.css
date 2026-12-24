@@ -104,3 +104,12 @@ header .identity { display: none; }
 .reconcile .btn{width:100%}.reconcile button:disabled{opacity:.55}
 
 .contactDetails{margin:24px 0 28px}.contactDetails>div{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #e6dfd6}.contactDetails dt{font-weight:600}.contactDetails dd{margin:0;overflow-wrap:anywhere}.contactDetails a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:420px){.contactDetails>div{grid-template-columns:1fr;gap:5px}}
+
+.grid .productPhoto,.grid .placeholder{aspect-ratio:1/1;width:100%;height:auto}
+.grid .productPhoto{display:block;object-fit:contain}
+.privilegesRibbon{display:none}
+@media(max-width:950px){
+  main>.privilegesRibbon{display:flex;align-items:center;justify-content:center;gap:.85rem;min-height:44px;background:linear-gradient(105deg,#512335,#773149,#562438);color:#fffaf2;text-decoration:none;letter-spacing:.08em;font-size:.94rem}
+  .privilegesRibbon span:first-child{font:normal .76rem Georgia,serif;letter-spacing:.16em;color:#f4debb}
+  .privilegesRibbon span:last-child{font-size:1.2rem;color:#f4debb}
+}

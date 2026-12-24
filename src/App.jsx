@@ -93,6 +93,7 @@ function App(){
  {k==='oem'&&<><img width="86" src={media('logo.png')} alt="INFINITY"/><h2>{t('香港製造','Made in Hong Kong')}</h2><ol className="process">{(l?['Requirements consultation','Formula development','Sampling','Quotation and production planning','Production and quality control','Delivery']:['需求諮詢','配方研發','樣品','報價與生產規劃','正式生產與品質控制','交付']).map(x=><li key={x}>{x}</li>)}</ol></>}</div><img src={media(info[2])} alt=""/></section>}
  const feature= <section className="section"><h2>{t('精選護理分類','Featured collections')}</h2><div className="tiles">{[4,13,0,3].map((i,j)=><button key={i} onClick={()=>browse(i)}><img alt="" src={media(['lab.webp','glass.webp','botanical.webp','hero.webp'][j])}/>{categories[i][l]}</button>)}</div></section>;
  return <><header><a href="#home" aria-label="INFINITY"><img src={media('logo.png')} alt="INFINITY"/></a><div className="identity">衍廷貿易有限公司<span>INFINITY CHEMICAL TRADING LIMITED</span></div><nav className={menu?'open':''}>{Object.entries(labels).map(([k,n])=><a key={k} href={'#'+k} aria-current={page===k?'page':undefined}>{n[l]}</a>)}</nav><div className="tools"><button onClick={()=>lang(1-l)}>{l?'繁中':'EN'}</button>{link('cart',t('購物車','Bag')+' ('+count+')')}<button className="mobile" aria-expanded={menu} onClick={()=>toggle(!menu)}>{t('選單','Menu')}</button></div></header><main>
+ {(page==='home'||shopping)&&<a className="privilegesRibbon" href="#offers" onClick={()=>toggle(false)}><span>MERCURY</span>{labels.offers[l]} <span aria-hidden="true">→</span></a>}
  {sync!==1&&['offers','shop','cart','checkout'].includes(page)&&!receipt&&<p role="status" style={{textAlign:'center'}}>{sync<0?t('暫時未能核實優惠，請重新整理後再提交。','Unable to verify offers. Refresh before checkout.'):t('核對優惠中…','Checking offers…')}</p>}
  {page==='offers'&&sync===1&&<Offers {...{promo,records,l,t,money,cart,draft}}/>}
 
@@ -105,8 +106,8 @@ function App(){
  {!showProducts&&<div className="collections">{nodes.filter(n=>n.parent===(main?.id||null)).map(n=><a key={n.id} href={'#shop/'+(n.parent?n.parent+'/':'')+n.id}><img src={media(n.image)} alt=""/><strong>{n.name[l]}</strong></a>)}</div>}
  {showProducts&&<> <div className="count">{reviewed.length} {t('款產品','products')}<span role="status">{notice}</span></div>
  <div className="grid">{reviewed.slice(0,limit).map(p=><article className="card product" key={p.sku}>
- {visuals.productImages[p.sku]?<img className="productPhoto" src={media(visuals.productImages[p.sku])} alt={p.name[l]}/>:<div className="placeholder" aria-label={t('產品圖片待補','Product image pending')}><span aria-hidden="true">MERCURY</span></div>}
- <div className="details"><small>{p.sku}</small><h3 title={p.name[l]}>{p.name[l]}</h3><div className="size">{t('單位','Unit')} · {p.unit[l]}</div>
+ {visuals.productImages[p.sku]?<img loading="lazy" decoding="async" width="800" height="800" className="productPhoto" src={media(visuals.productImages[p.sku])} alt={p.name[l]}/>:<div className="placeholder" aria-label={t('產品圖片待補','Product image pending')}><span aria-hidden="true">MERCURY</span></div>}
+ <div className="details"><small>{p.sku}</small><h3 title={p.name[l]}>{p.name[l]}</h3><div className="size">{visuals.capacityML[p.sku] ? visuals.capacityML[p.sku]+' mL' : t('單位','Unit')} · {p.unit[l]}</div>
  <b>{p.price===null?t('價格待核對','Price pending'):money(['mask','serum'].includes(p.group)?promo[p.group][0][1]:p.price)}</b>
  <div className="step"><button aria-label={t('減少數量','Decrease quantity')} onClick={()=>draft(p.sku,String(Math.max(0,Number(cart[p.sku]||0)-1)||''))}>−</button>
  <input inputMode="numeric" aria-label={t('數量','Quantity')+' '+p.sku} value={cart[p.sku]||''} onChange={e=>draft(p.sku,e.target.value)}/>
